@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<script>const APP_V=19; /* aumente a cada versão nova */ try{localStorage.setItem("cadTry",0)}catch(e){}</script>
+<script>const APP_V=20; /* aumente a cada versão nova */ try{localStorage.setItem("cadTry",0)}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Caderninho · Purytalent</title>
@@ -1126,24 +1126,30 @@ body::after { background: linear-gradient(to top, color-mix(in srgb, var(--paper
 html.lite .ghost-view { display: none; }
 html.lite .sp-glow, html.lite .sp-rings { display: none; }
 </style>
-<style id="gbar571">
+<style id="gbar572">
 @property --p { syntax: '<number>'; inherits: true; initial-value: 0; }
 @keyframes gbIn { from { --p: 0; } }
-.gbar { gap: .45rem; }
-.gb-head { display: flex; align-items: center; justify-content: space-between; }
+.gbar { gap: .35rem; text-align: center; }
+.gb-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; text-align: left; }
 .gb-label { font-size: var(--fs-small); font-weight: 700; color: var(--ink-2); }
-.gb-big { margin: 0; font-size: var(--fs-big); font-weight: 800; letter-spacing: -.05em; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--ink); }
-.gb-track { position: relative; height: .9rem; margin: 2.4rem .8rem .5rem; animation: gbIn .9s cubic-bezier(.3, 1, .4, 1) both; }
-.gb-rail { position: absolute; inset: 0; border-radius: 999px; background: var(--paper-2); border: 1px solid var(--line); box-sizing: border-box; }
-.gb-fill { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--p) * 100%); border-radius: 999px; background: linear-gradient(90deg, color-mix(in srgb, var(--green) 72%, #000), var(--green) 55%, color-mix(in srgb, var(--green) 72%, #fff)); }
-.gb-knob { position: absolute; top: 50%; left: calc(var(--p) * 100%); width: 1.6rem; height: 1.6rem; margin: -.8rem 0 0 -.8rem; border-radius: 50%; background: #fff; border: .3rem solid var(--green); box-sizing: border-box; }
-.gb-tip { position: absolute; left: calc(var(--p) * 100%); bottom: calc(100% + .8rem); transform: translateX(calc(-1 * (.7rem + var(--p) * (100% - 1.4rem)))); padding: .28rem .7rem; border-radius: .7rem; background: var(--gold); color: #3a2800; font-size: var(--fs-small); font-weight: 800; line-height: 1.2; white-space: nowrap; min-width: 1.4rem; text-align: center; }
-.gb-tip::after { content: ''; position: absolute; top: 100%; left: calc(.7rem + var(--p) * (100% - 1.4rem)); margin-left: -.35rem; border: .35rem solid transparent; border-top-color: var(--gold); }
-.gb-tip.done { background: var(--green); color: #fff; } .gb-tip.done::after { border-top-color: var(--green); }
-.gb-scale { display: flex; justify-content: space-between; margin: 0 .8rem; font-size: var(--fs-tiny); font-weight: 700; color: var(--ink-2); }
-.gb-note { margin: .2rem 0 0; font-size: var(--fs-small); font-weight: 600; color: var(--ink-2); }
-@media (prefers-reduced-motion: reduce) { .gb-track { animation: none; } }
-html.lite .gb-track { animation: none; }
+.gb-chip { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .65rem; border-radius: 999px; background: var(--paper-2); border: 1px solid var(--line); font-size: var(--fs-tiny); font-weight: 800; color: var(--ink-2); white-space: nowrap; }
+.gb-chip svg { width: .95rem; height: .95rem; }
+.gb-arc { margin-top: .4rem; animation: gbIn 1s cubic-bezier(.3, 1, .4, 1) both; }
+.gb-arc svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gb-out { fill: none; stroke: var(--line); stroke-width: 20; stroke-linecap: round; }
+.gb-rail { fill: none; stroke: color-mix(in srgb, var(--ink) 9%, var(--paper-2)); stroke-width: 18; stroke-linecap: round; }
+.gb-fill { fill: none; stroke: url(#gbg); stroke-width: 18; stroke-linecap: round; stroke-dasharray: calc(var(--p) * 100) 100; }
+.gb-fill.z { display: none; }
+.gb-s0 { stop-color: color-mix(in srgb, var(--green) 72%, #000); } .gb-s1 { stop-color: var(--green); } .gb-s2 { stop-color: color-mix(in srgb, var(--green) 72%, #fff); }
+.gb-knob { transform-box: view-box; transform-origin: 150px 164px; transform: rotate(calc(var(--p) * 120deg)); }
+.gb-knob circle:first-child { fill: #fff; stroke: var(--green); stroke-width: 3; } .gb-knob circle:last-child { fill: var(--green); }
+.gb-big { margin: -1.2rem 0 0; font-weight: 800; letter-spacing: -.05em; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.gb-z1 { font-size: 2.8rem; } .gb-z2 { font-size: 2.3rem; } .gb-z3 { font-size: 1.8rem; } .gb-z4 { font-size: 1.45rem; }
+.gb-pill { justify-self: center; margin: .2rem 0 0; padding: .28rem .85rem; border-radius: 999px; background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green-d); font-size: var(--fs-small); font-weight: 800; }
+.gb-pill.done { background: var(--green); color: #fff; }
+.gb-note { margin: .15rem 0 0; font-size: var(--fs-small); font-weight: 600; color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { .gb-arc { animation: none; } }
+html.lite .gb-arc { animation: none; }
 </style>
 </head>
 <body>
@@ -4352,7 +4358,7 @@ html.lite .gb-track { animation: none; }
   const esc = U.escapeHTML;
   const I = C.Icons.svg;
   const $money = UI.money;
-  const VERSION = '5.7.1'; window.__CAD_VERSION = VERSION;
+  const VERSION = '5.7.2'; window.__CAD_VERSION = VERSION;
 
   /* ======================================================================
      RESUMO
@@ -5885,7 +5891,10 @@ html.lite .gb-track { animation: none; }
     const allDone = totalTarget > 0 && ratio >= 1;
     const pct = allDone ? 100 : (ratio > 0 ? Math.min(99, Math.max(1, Math.round(ratio * 100))) : 0);
     const nDone = goals.filter((g) => g.doneAt).length;
-    const hero = goals.length ? `<section class="card gbar"><div class="gb-head"><span class="gb-label">Você já guardou</span><span class="mini-ic gold">${I('target')}</span></div><p class="gb-big cu">${$m(totalSaved)}</p><div class="gb-track" style="--p:${ratio.toFixed(4)}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Progresso total das metas"><i class="gb-rail"></i><i class="gb-fill"></i><b class="gb-knob"></b><span class="gb-tip${allDone ? ' done' : ''}">${allDone ? 'Meta batida!' : pct + '%'}</span></div><div class="gb-scale"><span>R$ 0</span><span>Alvo ${U.formatMoney(totalTarget)}</span></div><p class="gb-note">${nDone} de ${goals.length} ${plural(goals.length, 'meta batida', 'metas batidas')}</p></section>` : '';
+    const sl = U.formatMoney(totalSaved).length;
+    const sz = sl <= 8 ? 1 : sl <= 11 ? 2 : sl <= 14 ? 3 : 4;
+    const ARC = 'M20.1 89A150 150 0 0 1 279.9 89';
+    const hero = goals.length ? `<section class="card gbar"><div class="gb-head"><span class="gb-label">Você já guardou</span><span class="gb-chip">${I('target')}<span>Alvo ${U.formatMoney(totalTarget)}</span></span></div><div class="gb-arc" style="--p:${ratio.toFixed(4)}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Progresso total das metas"><svg viewBox="0 0 300 108" aria-hidden="true" focusable="false"><defs><linearGradient id="gbg" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="280" y2="0"><stop offset="0" class="gb-s0"/><stop offset=".55" class="gb-s1"/><stop offset="1" class="gb-s2"/></linearGradient></defs><path class="gb-out" d="${ARC}"/><path class="gb-rail" d="${ARC}"/><path class="gb-fill${ratio > 0 ? '' : ' z'}" pathLength="100" d="${ARC}"/><g class="gb-knob"><circle cx="20.1" cy="89" r="13"/><circle cx="20.1" cy="89" r="4.6"/></g></svg></div><p class="gb-big gb-z${sz} cu">${$m(totalSaved)}</p><p class="gb-pill${allDone ? ' done' : ''}">${allDone ? 'Meta batida!' : pct + '% da meta'}</p><p class="gb-note">Faltam ${U.formatMoney(Math.max(0, totalTarget - totalSaved))} · ${nDone} de ${goals.length} ${plural(goals.length, 'meta batida', 'metas batidas')}</p></section>` : '';
     return `${head('Metas', 'Guardar aos poucos também é vencer.')}
       ${hero}
       <button type="button" class="btn primary block" ${act('goal:new')}>${I('plus')} Nova meta</button>
