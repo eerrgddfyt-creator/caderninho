@@ -6617,7 +6617,9 @@ Por padrão NÃO mostra valores em reais (só porcentagens); a pessoa liga se qu
       });
     } });
   };
-  C.Actions['ideas:logo'] = () => UI.openSheet({ title: 'Logo do negócio', html: `<p class="hint">Ela aparece no orçamento, que passa a ser enviado como imagem.</p>${read('cad:logo') ? `<img src="${esc(read('cad:logo'))}" alt="Sua logo" style="max-width:160px">` : ''}<input type="file" accept="image/*">`, onMount(body, sheet) {
+  C.Actions['ideas:logo'] = () => UI.openSheet({ title: 'Logo do negócio', html: `<p class="hint">Ela aparece no orçamento, que passa a ser enviado como imagem.</p>${read('cad:logo') ? `<img src="${esc(read('cad:logo'))}" alt="Sua logo" style="max-width:160px">` : ''}<input type="file" accept="image/*">${read('cad:logo') ? `<button type="button" class="btn danger-ghost small" data-del-logo>Remover logo</button>` : ''}`, onMount(body, sheet) {
+    const del = body.querySelector('[data-del-logo]');
+    if (del) del.addEventListener('click', () => { if (del.textContent !== 'Confirmar') { del.textContent = 'Confirmar'; return; } try { global.localStorage.removeItem('cad:logo'); } catch (e) { /* ok */ } UI.toast('Logo removida.', 'success'); sheet.close(); });
     body.querySelector('input').addEventListener('change', (e) => {
       const img = new Image();
       img.onload = () => {
