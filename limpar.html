@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limpar cartões de teste</title>
+<style>body{font-family:sans-serif;max-width:560px;margin:40px auto;padding:0 16px;color:#1d3a24}h1{font-size:24px}</style>
+</head>
+<body>
+<h1 id="status">Limpando…</h1>
+<p>Esta página temporária só apaga as marcas dos cartões "Caderninho Ensina" e "Preparar janeiro" no navegador de teste. Não apaga anotações, contas, metas nem nenhum dado do app.</p>
+<script>
+(function () {
+  var keys = ['cad:tip-off', 'cad:tip-start', 'cad:ny:2027:end', 'cad:ny:2027:fixed', 'cad:ny:2027:xmas', 'cad:ny:2027:ipva', 'cad:ny:2027:iptu', 'cad:ny:2027:school'];
+  var n = 0;
+  keys.forEach(function (k) { try { localStorage.removeItem(k); n++; } catch (e) {} });
+  document.getElementById('status').textContent = 'Limpo! ' + n + ' marcas apagadas.';
+})();
+</script>
+</body>
+</html>
