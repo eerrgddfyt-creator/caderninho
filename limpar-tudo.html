@@ -8,14 +8,13 @@
 </head>
 <body>
 <h1 id="status">Limpando…</h1>
-<p>Esta página temporária apaga TODAS as marcas do app que começam com <code>cad:</code> no navegador de teste — dados, perfil e ajustes. Depois disso o app abre o cadastro novo de verdade. Não mexe em nada fora do navegador de teste.</p>
+<p>Esta página temporária apaga TODAS as chaves do armazenamento deste navegador na mesma origem do app — dados, perfil e ajustes. Depois disso o app abre o cadastro novo de verdade. Não mexe em nada fora do navegador de teste.</p>
 <script>
 (function () {
   var keys = [];
   try {
     for (var i = 0; i < localStorage.length; i++) {
-      var k = localStorage.key(i);
-      if (k && k.indexOf('cad:') === 0) keys.push(k);
+      keys.push(localStorage.key(i));
     }
   } catch (e) {}
   var n = 0;
