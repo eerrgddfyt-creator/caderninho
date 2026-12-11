@@ -7436,7 +7436,7 @@ Por padrão NÃO mostra valores em reais (só porcentagens); a pessoa liga se qu
         /* 6.4.35: fundo com as 4 fotos que a Maria mandou (men/phone/girl1/girl2), girando a cada 5 segundos com fade de 1,5s, como no arquivo dela. */
         const bg = doc.createElement('div');
         bg.className = 'ob-login-bg';
-        bg.innerHTML = ['men.jpg', 'phone.jpg', 'girl1.jpg', 'girl2.jpg'].map((src, i) => `<img src="${src}" alt="" aria-hidden="true"${i === 0 ? ' class="ativo"' : ''}>`).join('');
+        bg.innerHTML = ['IMG-20261210-WA0014.jpg', 'IMG-20261210-WA0013.jpg', 'IMG-20261210-WA0012.jpg', 'IMG-20261210-WA0009.jpg'].map((src, i) => `<img src="${src}" alt="" aria-hidden="true"${i === 0 ? ' class="ativo"' : ''}>`).join('');
         p.insertBefore(bg, p.firstChild);
         const shots = Array.from(bg.querySelectorAll('img'));
         let cur = 0;
