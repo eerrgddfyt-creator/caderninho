@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<script>
+try{if(localStorage.getItem("cadLock")){document.documentElement.classList.add("locked");setTimeout(function(){if(!document.querySelector(".lock"))document.documentElement.classList.remove("locked")},8000)}}catch(e){}</script>
+<meta charset="utf-8">
+  <!-- const VERSION = '6.5.0' (lido só por versões antigas do app no aviso de "Nova versão pronta"; a fonte oficial é a meta cad-version logo abaixo) -->
+  <meta name="cad-version" content="6.5.0">
+  <link rel="preload" href="estilos-6.5.0.css" as="style">
+  <link rel="preload" href="app-6.5.0.js" as="script">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Caderninho · Purytalent</title>
+<meta name="description" content="Caderninho: organize entradas e saídas, lembre das contas, cobre clientes por WhatsApp com Pix e acompanhe seu progresso.">
+<meta name="theme-color" content="#1f7a4d">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Caderninho">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/jpeg" href="icone.jpg">
+<link rel="apple-touch-icon" href="icone.jpg">
+<link rel="stylesheet" href="estilos-6.5.0.css">
+
+
+
+
+
+</head>
+<body>
+
+<div id="splash" aria-label="Abertura do app">
+  <div class="sheen"></div>
+  <div class="logo">
+    <div class="shw"><svg viewBox="30 160 825 490" aria-hidden="true"><polygon class="sh" points="385,172 840,172 705,277 425,277 245,405 207,508 768,508 598,635 45,635 122,360"/></svg></div>
+    <div class="cw"><svg viewBox="30 160 825 490" aria-hidden="true"><polygon class="c" points="385,172 840,172 705,277 425,277 245,405 207,508 768,508 598,635 45,635 122,360"/></svg></div>
+  </div>
+</div>
+
+<header class="app-header">
+  <a class="brand" href="#/home" aria-label="Caderninho — início"><img src="icone.jpg" alt="" width="32" height="32"></a>
+  <button type="button" class="chip-net" id="netChip" hidden></button>
+  <button type="button" class="chip" id="streakChip" data-action="streak:info" aria-label="Dias seguidos anotando. Toque para entender"></button>
+  <a class="avatar" id="avatar" href="#/perfil" aria-label="Meu perfil"></a>
+</header>
+
+<main id="view" tabindex="-1" aria-live="polite"></main>
+
+<button type="button" class="fab" id="fab" aria-label="Anotar: abrir menu" aria-haspopup="menu" aria-expanded="false"><i data-ic="plus"></i></button>
+
+<nav class="tabbar" aria-label="Navegação principal">
+  <a class="tab" data-route="home" href="#/home"><i data-ic="home"></i><span>Início</span></a>
+  <a class="tab" data-route="lancamentos" href="#/lancamentos"><i data-ic="notebook"></i><span>Ganhos e gastos</span></a>
+  <a class="tab" data-route="contas" href="#/contas"><i data-ic="receipt"></i><span>Contas</span></a>
+  <a class="tab" data-route="resumo" href="#/resumo"><i data-ic="chart"></i><span>Resumo</span></a>
+  <a class="tab" data-route="metas" href="#/metas"><i data-ic="target"></i><span>Metas</span></a>
+  <a class="tab" data-route="perfil" href="#/perfil"><i data-ic="user"></i><span>Perfil</span></a>
+</nav>
+
+<noscript><p style="padding:2rem;font-family:system-ui">O Caderninho precisa de JavaScript ligado para funcionar.</p></noscript>
+
+<input type="file" id="importFile" accept=".json,application/json" data-change="data:importfile" hidden>
+
+<script src="app-6.5.0.js"></script>
+<script>
+/* Funcionar sem internet: o service worker guarda o app. A versão vem da meta cad-version (um lugar só). */
+try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1")){var v=(document.querySelector('meta[name="cad-version"]')||{}).content||"0";window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v="+encodeURIComponent(v)).catch(function(){})})}}catch(e){}
+</script>
+
+
+</body>
+</html>
