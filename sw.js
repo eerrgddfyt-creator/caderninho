@@ -1,5 +1,5 @@
-/* Caderninho — funciona sem internet (6.5.23)
-   A versão chega pela própria URL (sw.js?v=6.5.23), lida da meta "cad-version" do index.html, então não há número repetido aqui.
+/* Caderninho — funciona sem internet (6.5.24)
+   A versão chega pela própria URL (sw.js?v=6.5.24), lida da meta "cad-version" do index.html, então não há número repetido aqui.
    - index.html: tenta a internet primeiro; sem internet, usa a cópia guardada.
    - privacidade.html: guardada na instalação, para abrir também sem internet.
    - arquivos do app (com a versão no nome) e fotos: guardados na primeira vez e usados direto depois.
